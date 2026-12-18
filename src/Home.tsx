@@ -1,15 +1,87 @@
 import {Layout,Contact,Schema} from "@/components/Institutional";
-import {pillars,office,portraitAlt,whatsappHref} from "@/legal-content";
+import {office,portraitAlt,whatsappHref} from "@/legal-content";
 
-const areaVisuals=[
-  {src:"/assets/areas/regularizacao-fundiaria.webp",alt:"Vista aérea de área rural com demarcações cartográficas para regularização fundiária no Acre"},
-  {src:"/assets/areas/reurb.webp",alt:"Vista aérea de malha urbana com linhas cartográficas representando a REURB em Rio Branco"},
-  {src:"/assets/areas/previdenciario.webp",alt:"Mesa de trabalho com documentos organizados para análise previdenciária"},
-  {src:"/assets/areas/aposentadoria-rural.webp",alt:"Mãos de trabalhador rural segurando um ramo em área de produção no Acre"}
+type CardLink = { href: string; label: string; external?: boolean };
+type QuestionCard = { kicker: string; question: string; summary: string; img: string; alt: string; links: CardLink[] };
+
+const questionCards: QuestionCard[] = [
+  {kicker:"01 · Imóveis e posse",question:"Meu imóvel não tem título. Por onde começo?",summary:"A escolha do caminho jurídico depende da origem da área, do histórico da posse e da documentação disponível.",img:"/assets/home-v2/card-fundiario.jpg",alt:"Documentação técnica e mapas para análise de regularização fundiária e imobiliária no Acre",links:[{href:"/regularizacao-fundiaria-acre/",label:"Regularização fundiária no Acre"},{href:"/reurb-rio-branco/",label:"REURB em Rio Branco"},{href:"/usucapiao-acre/",label:"Usucapião urbano e rural no Acre"}]},
+  {kicker:"02 · INSS e BPC/LOAS",question:"Meu benefício foi negado ou suspenso. O que devo conferir?",summary:"Antes de definir o próximo passo, é essencial examinar o motivo da decisão do INSS, o CadÚnico e os laudos médicos.",img:"/assets/home-v2/card-inss.jpg",alt:"Documentos previdenciários e comunicações do INSS organizados para conferência",links:[{href:"https://bpc.marciofranca.adv.br/",label:"Central informativa de BPC/LOAS",external:true},{href:"https://bpc.marciofranca.adv.br/blog/bpc-documentos-necessarios",label:"Documentos para pedir o BPC/LOAS",external:true},{href:"/beneficio-por-incapacidade-inss/",label:"Benefício por incapacidade no INSS"}]},
+  {kicker:"03 · Trabalho rural",question:"Trabalhei no campo. Como organizo meus documentos?",summary:"A análise previdenciária verifica a trajetória rural, a categoria de segurado e o conjunto de provas materiais.",img:"/assets/home-v2/card-rural.jpg",alt:"Ambiente rural no Acre representando a organização de documentos da atividade no campo",links:[{href:"/aposentadoria-rural-acre/",label:"Aposentadoria rural no Acre"},{href:"/advogado-previdenciario-rio-branco/",label:"Advogado previdenciário em Rio Branco"}]},
+  {kicker:"04 · Patrimônio e sucessão",question:"Preciso fazer um inventário. O que reunir primeiro?",summary:"Certidões, documentos dos herdeiros e a situação registral dos bens orientam a escolha entre a via extrajudicial ou judicial.",img:"/assets/home-v2/card-inventario.jpg",alt:"Documentos patrimoniais e certidões reunidos para planejamento de inventário e partilha",links:[{href:"/inventario-rio-branco/",label:"Inventário e partilha em Rio Branco"}]}
 ];
 
-export default function Home(){return <Layout><Schema/><section className="hero"><div className="hero-copy"><p className="eyebrow">RIO BRANCO / ACRE</p><h1>Advocacia em Rio Branco.<br/><em>Clareza para o próximo passo.</em></h1><p className="lead">Orientação jurídica em regularização fundiária, previdenciário e outras áreas. Análise dos fatos, dos documentos e das alternativas de cada caso.</p><div className="hero-actions"><a className="primary whatsapp-link" href={whatsappHref()} target="_blank" rel="noreferrer" aria-label="Agendar atendimento pelo WhatsApp oficial (abre em nova guia)">Agendar pelo WhatsApp ↗</a><a className="primary" href="#areas">Conheça as áreas ↓</a><a className="secondary" href="/contato/">Canais oficiais ↗</a></div><p className="credentials">DR. MÁRCIO JR. FRANÇA · {office.oab}</p></div><figure className="hero-portrait"><img src="/assets/brand/retrato-hero.webp" width="1145" height="1374" alt={portraitAlt} fetchPriority="high"/><figcaption><span>Precedentes · Processo · Prática Forense</span>Presença no Acre. Atendimento com atenção ao seu contexto.</figcaption></figure></section><div className="proof"><span>OAB/AC <b>2.882</b></span><span><b>+15 anos</b> de atuação · desde 2010</span><span>Atendimento <b>no Acre</b></span><a href="https://www.google.com/maps?cid=12255971392421672610" target="_blank" rel="noreferrer">Perfil e avaliações no <b>Google ↗</b></a></div>
-<section className="section introduction"><h2>Orientação começa por entender sua situação.</h2><div><p>Quem busca um advogado em Rio Branco precisa saber por onde começar. O primeiro passo é compreender os fatos e organizar os documentos disponíveis.</p><a className="text-link" href="/contato/">Saiba como funciona o atendimento ↗</a></div></section>
-<section className="section areas" id="areas"><div className="section-title"><p className="eyebrow">ÁREAS DE ATUAÇÃO</p><h2>Questões da terra.<br/>Direitos de quem trabalha.<br/><em>Decisões da vida.</em></h2></div><div className="area-grid">{pillars.slice(0,4).map((p,i)=><a className="area-card" href={"/"+p.slug+"/"} key={p.slug}><img src={areaVisuals[i].src} width="1344" height="752" alt={areaVisuals[i].alt} loading="lazy"/><div className="area-card-copy"><span>0{i+1} ↗</span><h3>{p.h1}</h3><p>{["Terra sem título, documentos e histórico da ocupação.","Entenda a regularização de núcleos urbanos informais.","Pedidos, exigências e decisões do INSS.","Organização da trajetória e dos documentos do trabalho rural."][i]}</p></div></a>)}</div><p className="other"><strong>Guias complementares:</strong> {pillars.slice(4).map((p,idx)=><span key={p.slug}>{idx>0?" · ":""}<a href={"/"+p.slug+"/"}>{p.h1} ↗</a></span>)} · <a href={office.bpcUrl} target="_blank" rel="noreferrer">Central informativa de BPC/LOAS ↗</a>.</p><p className="other">Também atuamos nas áreas Cível, Consumidor, Família, Criminal, Tributária e Ambiental. <a href="/contato/">Fale pelos canais oficiais.</a></p></section>
-<section className="section process"><div><h2>Procedimentos explicados.<br/>Sem atalhos ou promessas.</h2><p>REURB, titulação e usucapião têm requisitos distintos. No previdenciário, o histórico de trabalho e os documentos orientam a análise.</p></div><ol><li><b>01 · Compreender</b><p>Relato da situação e identificação da dúvida.</p></li><li><b>02 · Conferir</b><p>Organização e leitura dos documentos disponíveis.</p></li><li><b>03 · Orientar</b><p>Explicação das alternativas e das providências cabíveis.</p></li></ol></section>
-<section className="section about"><img src="/assets/brand/retrato-sobre.webp" width="526" height="526" alt={portraitAlt} loading="lazy"/><div><p className="eyebrow">QUEM ATENDE VOCÊ</p><h2>Dr. Márcio Jr. França</h2><p className="oab">ADVOGADO · {office.oab}</p><p>Atuação desde 2010, com base em Rio Branco e atendimento no Acre. O trabalho reúne análise técnica, atenção aos documentos e explicações em linguagem clara.</p><p>O atendimento presencial é combinado previamente. A modalidade remota pode ser utilizada conforme as necessidades do caso.</p><a className="text-link" href="/contato/">Conheça os canais de atendimento ↗</a></div></section><Contact/></Layout>;}
+export default function Home() {
+  return (
+    <Layout>
+      <Schema/>
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">Márcio Jr. França · {office.oab}</p>
+          <h1>Regularização de imóveis e orientação sobre benefícios do INSS no Acre</h1>
+          <p className="lead">Atendimento em Rio Branco, mediante agendamento, e remoto quando cabível.</p>
+          <div className="hero-actions">
+            <a className="primary" href="#areas">Conheça as áreas ↓</a>
+            <a className="primary whatsapp-link" href={whatsappHref()} target="_blank" rel="noreferrer" aria-label="Fale pelo WhatsApp oficial (abre em nova guia)">Fale pelo WhatsApp ↗</a>
+          </div>
+        </div>
+        <figure className="hero-portrait">
+          <img src="/assets/home-v2/retrato-abertura-colorido.webp" width="960" height="1200" alt={portraitAlt} fetchPriority="high"/>
+          <figcaption><span>Precedentes · Processo · Prática Forense</span>{office.city}/{office.state} · Orientação jurídica com base documental.</figcaption>
+        </figure>
+      </section>
+      <div className="proof">
+        <span><b>Atuação desde 2010</b> · {office.oab}</span>
+        <span>{office.address} · {office.city}/{office.state}</span>
+        <a href="https://www.google.com/maps?cid=12255971392421672610" target="_blank" rel="noreferrer">Perfil e avaliações no <b>Google ↗</b></a>
+      </div>
+      <section className="section areas" id="areas">
+        <div className="section-title"><p className="eyebrow">DÚVIDAS FREQUENTES E ÁREAS DE ATUAÇÃO</p><h2>Por qual situação você está buscando orientação?</h2></div>
+        <div className="area-grid">
+          {questionCards.map((card) => (
+            <article className="area-card" key={card.kicker}>
+              <img src={card.img} width="1200" height="675" alt={card.alt} loading="lazy"/>
+              <div className="area-card-copy">
+                <span className="card-kicker">{card.kicker}</span>
+                <h3>{card.question}</h3>
+                <p>{card.summary}</p>
+                <ul className="card-links">
+                  {card.links.map((link) => (
+                    <li key={link.href}><a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noreferrer" : undefined}>{link.label} ↗</a></li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="other">Também atuamos nas áreas Cível, Consumidor, Família, Criminal, Tributária e Ambiental. <a href="/contato/">Fale pelos canais oficiais ↗</a></p>
+      </section>
+      <section className="section process">
+        <div><p className="eyebrow">ATENDIMENTO PASSO A PASSO</p><h2>Como funciona o primeiro atendimento</h2><p>Cada procedimento tem requisitos legais próprios. A orientação inicial organiza os fatos e os documentos disponíveis antes de qualquer medida.</p></div>
+        <ol>
+          <li><b>01 · Relato objetivo do caso</b><p>Apresentação clara da situação, das datas relevantes e da dúvida jurídica principal.</p></li>
+          <li><b>02 · Conferência de documentos</b><p>Leitura organizada dos registros disponíveis, sob sigilo profissional e em conformidade com a LGPD.</p></li>
+          <li><b>03 · Orientação clara do próximo passo</b><p>Explicação das alternativas cabíveis e dos documentos complementares necessários, sem promessa de resultado (Provimento CFOAB nº 205/2021).</p></li>
+        </ol>
+      </section>
+      <section className="section about">
+        <figure className="about-figure">
+          <img src="/assets/home-v2/retrato-sobre-preto-e-branco.webp" width="960" height="1200" alt={portraitAlt} loading="lazy"/>
+          <figcaption className="about-signature"><img src="/assets/brand/monograma.webp" width="38" height="38" alt="Monograma MF" loading="lazy"/><div><strong>Precedentes · Processo · Prática Forense</strong><span>{office.lawyer} · {office.oab}</span></div></figcaption>
+        </figure>
+        <div>
+          <p className="eyebrow">SOBRE O ADVOGADO</p>
+          <h2>{office.lawyer}</h2>
+          <p className="oab">ADVOGADO · {office.oab} · ATUAÇÃO DESDE 2010</p>
+          <p>Com base em Rio Branco e atuação no Acre desde 2010, o trabalho reúne análise técnica dos documentos, atenção às particularidades do caso e explicações em linguagem clara.</p>
+          <p>O atendimento presencial é realizado mediante agendamento prévio, com possibilidade de atendimento remoto quando cabível.</p>
+          <div className="about-actions">
+            <a className="primary whatsapp-link" href={whatsappHref()} target="_blank" rel="noreferrer" aria-label="Fale pelo WhatsApp oficial (abre em nova guia)">Fale pelo WhatsApp ↗</a>
+            <a className="text-link" href="/contato/">Canais oficiais e endereço ↗</a>
+          </div>
+        </div>
+      </section>
+      <Contact/>
+    </Layout>
+  );
+              }
